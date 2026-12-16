@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="t d">
+  <title id="t">Kalman Filter for Sensor Fusion</title>
+  <desc id="d">Predict, measure, correct: one good estimate from noisy sensors</desc>
+  <defs>
+    <radialGradient id="g" cx="80%" cy="50%" r="60%"><stop offset="0" stop-color="#1b2a4a"/><stop offset="1" stop-color="#0e1116"/></radialGradient>
+    <style>
+.k{font:600 15px 'Avenir Next',Avenir,'Nunito Sans','Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif;fill:#9aa3b2}
+.t{font:700 50px 'Avenir Next',Avenir,'Nunito Sans','Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif;fill:#eef1f6;letter-spacing:-1.2px}
+.s{font:500 20px 'Avenir Next',Avenir,'Nunito Sans','Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif;fill:#9aa3b2}
+.c{font:600 13px 'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;fill:#eef1f6}
+.fade{opacity:0;animation:in 1s cubic-bezier(.2,.8,.2,1) forwards}
+.f2{animation-delay:.2s}.f3{animation-delay:.4s}.f4{animation-delay:.6s}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.dot{animation:blink 2s ease-in-out infinite}@keyframes blink{50%{opacity:.25}}
+.draw{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 6s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:900}50%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-900}}
+.flow{stroke-dasharray:4 10;animation:flow 1.2s linear infinite}@keyframes flow{to{stroke-dashoffset:-28}}
+.pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.p2{animation-delay:.4s}.p3{animation-delay:.8s}.p4{animation-delay:1.2s}.p5{animation-delay:1.6s}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.3);opacity:1}}
+.spin{animation:spin 4s linear infinite;transform-origin:0 0}@keyframes spin{to{transform:rotate(360deg)}}
+.slide{animation:slide 5s ease-in-out infinite alternate}@keyframes slide{to{transform:translateX(150px)}}
+.bob{animation:bob 3s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-14px)}}
+.wipe{animation:wipe 4s ease-in-out infinite alternate}@keyframes wipe{from{opacity:.2}to{opacity:.75}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.fade{opacity:1}.draw{stroke-dashoffset:0}}
+</style>
+  </defs>
+  <rect width="1200" height="300" rx="22" fill="url(#g)"/>
+  <g opacity=".07" stroke="#eef1f6"><path d="M0 60H1200M0 120H1200M0 180H1200M0 240H1200"/></g>
+  <g transform="translate(60 0)">
+    <g class="fade"><circle class="dot" cx="7" cy="70" r="6" fill="#1fd17f"/><text class="k" x="22" y="75">State estimation · Python notebooks</text></g>
+    <text class="t fade f2" x="0" y="140" style="font-size:36px">Kalman Filter for Sensor Fusion</text>
+    <text class="s fade f3" x="0" y="180">Predict, measure, correct: one good estimate from noisy sensors</text>
+    <g class="fade f4" transform="translate(0 214)"><rect x="0" width="62" height="30" rx="15" fill="#3d7bff" fill-opacity=".14" stroke="#3d7bff" stroke-opacity=".55"/><text class="c" x="9" y="20">NumPy</text><rect x="72" width="62" height="30" rx="15" fill="#ffb400" fill-opacity=".14" stroke="#ffb400" stroke-opacity=".55"/><text class="c" x="81" y="20">SymPy</text><rect x="144" width="104" height="30" rx="15" fill="#1fd17f" fill-opacity=".14" stroke="#1fd17f" stroke-opacity=".55"/><text class="c" x="153" y="20">Matplotlib</text><rect x="258" width="79" height="30" rx="15" fill="#ff5c8a" fill-opacity=".14" stroke="#ff5c8a" stroke-opacity=".55"/><text class="c" x="267" y="20">Jupyter</text></g>
+  </g>
+  <g transform="translate(800 22)">
+<path d="M10 230 C80 230 90 90 130 90 S180 230 250 230" fill="none" stroke="#3d7bff" stroke-width="3" opacity=".8"/>
+<path d="M90 230 C150 230 170 40 200 40 S250 230 330 230" fill="none" stroke="#ffb400" stroke-width="3" opacity=".8"/>
+<path class="draw" d="M40 230 C110 230 140 10 165 10 S220 230 290 230" fill="none" stroke="#1fd17f" stroke-width="4"/>
+<path d="M0 230H350" stroke="#9aa3b2" opacity=".4"/>
+<text class="c" x="40" y="255" fill="#3d7bff">predict</text><text class="c" x="150" y="255">fuse</text><text class="c" x="250" y="255">measure</text></g>
+</svg>
