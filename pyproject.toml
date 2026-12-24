@@ -13,6 +13,10 @@ license-files = ["LICENSE"]
 authors = [{ name = "Sharath Srinivasan" }]
 dependencies = ["numpy>=1.24", "scipy>=1.10"]
 
+[project.urls]
+Playground = "https://sharathsrini.github.io/fusion/"
+Source = "https://github.com/sharathsrini/Kalman-Filter-for-Sensor-Fusion"
+
 [project.optional-dependencies]
 plots = ["matplotlib>=3.7"]
 course = ["matplotlib>=3.7", "jupyterlab>=4", "nbclient>=0.8", "nbformat>=5.9", "ipykernel>=6"]

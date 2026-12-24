@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: If you use this course or package, please cite it as below.
+title: "Kalman Filter for Sensor Fusion: a course and a small Python package"
+type: software
+authors:
+  - family-names: Srinivasan
+    given-names: Sharath
+version: 0.1.0
+date-released: 2026-12-25
+license: MIT
+repository-code: https://github.com/sharathsrini/Kalman-Filter-for-Sensor-Fusion
+url: https://sharathsrini.github.io/fusion/
+keywords:
+  - kalman filter
+  - sensor fusion
+  - localization
+  - robotics

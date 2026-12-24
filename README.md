@@ -2,10 +2,17 @@
 
 <p align="center"><a href="https://github.com/sharathsrini/Kalman-Filter-for-Sensor-Fusion/actions/workflows/run.yml"><img src="https://github.com/sharathsrini/Kalman-Filter-for-Sensor-Fusion/actions/workflows/run.yml/badge.svg" alt="Tests"></a></p>
 
-Where is the vehicle, and **how sure are we**? This repo fuses wheel odometry, an IMU and GPS into one answer to both questions. It is two things:
+<h2 align="center">Learn the Kalman filter by trying to break one</h2>
 
-- **A course** in eight short notebooks. It starts with two people measuring the same gap and ends with a filter that survives GPS blackouts, false fixes and slipping wheels. Every claim is tested by an experiment you can change and rerun, and the exercises come with answers.
-- **A small Python package**, `vehicle_fusion`, that the course builds on. It needs only numpy and scipy, and it is tested on every push.
+<p align="center"><a href="https://sharathsrini.github.io/fusion/"><img src="docs/figures/fool_the_filter.gif" width="640" alt="A truck seen from above. The filter refuses a fake GPS fix, coasts through a GPS blackout, loses the truck when it is teleported, then admits it is lost and finds it again"></a></p>
+
+<p align="center"><b><a href="https://sharathsrini.github.io/fusion/">▶ Play with it in your browser</a></b> · nothing to install, works on a phone</p>
+
+Where is the vehicle, and **how sure are we**? This repo fuses wheel odometry, an IMU and GPS into one answer to both questions. There are three ways in:
+
+- **[Play](https://sharathsrini.github.io/fusion/).** Block GPS, fake a fix, spin the wheels or teleport the truck, and watch the filter cope. Then switch its defences off.
+- **[Learn](#the-course).** Eight short notebooks start with two people measuring the same gap and end with a filter that survives GPS blackouts, false fixes and slipping wheels. Every claim is tested by an experiment you can change, and the exercises come with answers.
+- **[Build](#the-package).** `vehicle_fusion` is a small Python package that needs only numpy and scipy and is tested on every push.
 
 <img src="docs/figures/yard_drive.png" width="100%" alt="Left: true path, GPS fixes, dead reckoning drifting away and the fused path on top of the truth. Right: actual position error staying close to the error the filter expects, growing during a 25 second GPS outage">
 
@@ -19,18 +26,18 @@ Everything runs on simulated data. No recorded or customer data is used anywhere
 
 ## The course
 
-| | Chapter | The question it answers |
-|---|---|---|
-| 1 | [Two unreliable witnesses](course/01_two_unreliable_witnesses.ipynb) | Why is one sensor never enough? |
-| 2 | [Combining two opinions](course/02_combining_two_opinions.ipynb) | How much should each one count? |
-| 3 | [Predict, then correct](course/03_predict_then_correct.ipynb) | How do you estimate a speed nobody measured? Is the filter really optimal? |
-| 4 | [Teaching it to turn](course/04_teaching_it_to_turn.ipynb) | What changes when motion is not a straight line, and when does the trick fail? |
-| 5 | [Learning what is wrong with the sensors](course/05_learning_what_is_wrong.ipynb) | Can the filter find a gyro offset by itself? What must the vehicle do for that? |
-| 6 | [Bad days](course/06_bad_days.ipynb) | What if GPS disappears, or lies? What if the filter is the one that is wrong? |
-| 7 | [Is it honest?](course/07_is_it_honest.ipynb) | Is the confidence justified, and can you tell without knowing the truth? |
-| 8 | [Where it breaks](course/08_where_it_breaks.ipynb) | Late readings, a bad start, errors with a memory |
+| | Chapter | The question it answers | Run it |
+|---|---|---|---|
+| 1 | [Two unreliable witnesses](course/01_two_unreliable_witnesses.ipynb) | Why is one sensor never enough? | [Colab](https://colab.research.google.com/github/sharathsrini/Kalman-Filter-for-Sensor-Fusion/blob/master/course/01_two_unreliable_witnesses.ipynb) |
+| 2 | [Combining two opinions](course/02_combining_two_opinions.ipynb) | How much should each one count? | [Colab](https://colab.research.google.com/github/sharathsrini/Kalman-Filter-for-Sensor-Fusion/blob/master/course/02_combining_two_opinions.ipynb) |
+| 3 | [Predict, then correct](course/03_predict_then_correct.ipynb) | How do you estimate a speed nobody measured? Is the filter really optimal? | [Colab](https://colab.research.google.com/github/sharathsrini/Kalman-Filter-for-Sensor-Fusion/blob/master/course/03_predict_then_correct.ipynb) |
+| 4 | [Teaching it to turn](course/04_teaching_it_to_turn.ipynb) | What changes when motion is not a straight line, and when does the trick fail? | [Colab](https://colab.research.google.com/github/sharathsrini/Kalman-Filter-for-Sensor-Fusion/blob/master/course/04_teaching_it_to_turn.ipynb) |
+| 5 | [Learning what is wrong with the sensors](course/05_learning_what_is_wrong.ipynb) | Can the filter find a gyro offset by itself? What must the vehicle do for that? | [Colab](https://colab.research.google.com/github/sharathsrini/Kalman-Filter-for-Sensor-Fusion/blob/master/course/05_learning_what_is_wrong.ipynb) |
+| 6 | [Bad days](course/06_bad_days.ipynb) | What if GPS disappears, or lies? What if the filter is the one that is wrong? | [Colab](https://colab.research.google.com/github/sharathsrini/Kalman-Filter-for-Sensor-Fusion/blob/master/course/06_bad_days.ipynb) |
+| 7 | [Is it honest?](course/07_is_it_honest.ipynb) | Is the confidence justified, and can you tell without knowing the truth? | [Colab](https://colab.research.google.com/github/sharathsrini/Kalman-Filter-for-Sensor-Fusion/blob/master/course/07_is_it_honest.ipynb) |
+| 8 | [Where it breaks](course/08_where_it_breaks.ipynb) | Late readings, a bad start, errors with a memory | [Colab](https://colab.research.google.com/github/sharathsrini/Kalman-Filter-for-Sensor-Fusion/blob/master/course/08_where_it_breaks.ipynb) |
 
-You need basic Python and to have seen a matrix before. The maths is introduced when a problem asks for it, and collected in [docs/derivation.md](docs/derivation.md).
+You need basic Python and to have seen a matrix before. The maths is introduced when a problem asks for it, and collected in [docs/derivation.md](docs/derivation.md). The Colab links need only a browser. To work on your own machine:
 
 ```bash
 git clone https://github.com/sharathsrini/Kalman-Filter-for-Sensor-Fusion.git
@@ -87,26 +94,24 @@ A small error is not enough. A filter that claims 1 cm while it is 10 cm off is 
 - Over 25 drives with a GPS blackout, the error is as large as the filter says it is, and a badly tuned filter is caught by the same check.
 - The filter gets the same answer when the true path is deleted, so it cannot be peeking.
 - All eight chapters run from top to bottom.
+- The browser version is the same filter in JavaScript, and a test holds it to the Python one.
 
 **Limits.** This is for learning and prototyping, not for a safety function. It is planar, assumes no side slip and expects readings to arrive on time. [Chapter 8](course/08_where_it_breaks.ipynb) shows what happens when they do not.
 
-## What used to be here
-
-Until December 2026 this repository held three notebooks. They were adapted from [Paul Balzer's Kalman notebooks](https://github.com/balzer82/Kalman) (CC BY-SA 2.0), which earlier versions of this page failed to say. They are now in [`archive/`](archive) with proper credit and under his licence.
-
-The course and the package are new and do not reuse those notebooks.
-
 ## Read more
 
-- Paul Balzer, [Kalman](https://github.com/balzer82/Kalman): constant velocity and acceleration, turn rate models and real vehicle data.
 - Roger Labbe, [Kalman and Bayesian Filters in Python](https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python): a complete free book, and the place to go next.
 - Tim Barfoot, *State Estimation for Robotics*: the rigorous version, including rotation in 3D.
 
 More filters here: [Extended Kalman Filter](https://github.com/sharathsrini/Extended-Kalman-Filter-for-Sensor-Fusion) for lidar and radar in C++, and [Particle Filter](https://github.com/sharathsrini/Particle-Filter) for when the belief is not a single hill.
 
+## Questions and corrections
+
+Found a mistake, or a step that made no sense? [Open an issue](https://github.com/sharathsrini/Kalman-Filter-for-Sensor-Fusion/issues) and say which chapter. If you use this in teaching or research, the *Cite this repository* button has the reference.
+
 ## Licence
 
-The package, course and docs are [MIT](LICENSE). Everything in [`archive/`](archive) keeps the terms stated there.
+The package, course, playground and docs are [MIT](LICENSE). Everything in [`archive/`](archive) keeps the terms stated there.
 
 ---
 

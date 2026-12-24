@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fool the filter · sensor fusion you can break</title>
+<meta name="description" content="A truck works out where it is from its wheels, a gyro and GPS. Switch GPS off, fake a fix, spin the wheels or teleport the truck, and watch the Kalman filter cope. Runs in your browser.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://sharathsrini.github.io/fusion/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sharathsrini.github.io/fusion/">
+<meta property="og:title" content="Fool the filter">
+<meta property="og:description" content="Switch GPS off, fake a fix, or teleport the truck. Can you break this Kalman filter?">
+<meta property="og:image" content="https://sharathsrini.github.io/fusion/preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0e13;--panel:#11161e;--ink:#f1f3f7;--body:#c5ccd8;--mute:#8b94a5;--line:rgba(255,255,255,.1);
+  --sky:#6ea0ff;--amber:#ffb400;--green:#1fd17f;--red:#ff6a5e;
+  --sans:"Avenir Next","Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--body);font:16px/1.5 var(--sans);display:grid;grid-template-columns:minmax(0,1fr) 380px;height:100dvh;overflow:hidden;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-underline-offset:.2em;text-decoration-color:rgba(255,255,255,.3)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:6px}
+.stage{position:relative;min-height:0;min-width:0}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:manipulation}
+.says{position:absolute;left:20px;bottom:20px;max-width:min(520px,calc(100% - 40px));padding:12px 16px;border-radius:12px;background:rgba(11,14,19,.86);border:1px solid var(--line);color:var(--ink);font-size:16px;line-height:1.45;pointer-events:none}
+.key{position:absolute;left:20px;top:18px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--body);pointer-events:none;max-width:calc(100% - 170px)}
+.key span::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:7px;vertical-align:middle;background:var(--c)}
+aside{background:var(--panel);border-left:1px solid var(--line);padding:26px 24px 22px;overflow:auto;display:flex;flex-direction:column;gap:20px}
+h1{color:var(--ink);font-size:34px;line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.intro{font-size:16px;margin-top:10px}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.read b{display:block;color:var(--ink);font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.read span{font-size:13px;color:var(--mute);line-height:1.3;display:block}
+#chart{width:100%;height:84px;display:block;margin-top:10px}
+.group{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+button{font:600 15px/1.2 var(--sans);color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;min-height:46px;padding:8px 12px;cursor:pointer;text-align:left}
+button:hover{background:rgba(255,255,255,.1)}
+button[aria-pressed=true].bad{background:rgba(255,106,94,.18);border-color:var(--red)}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;grid-column:1/-1}
+.switch i{flex:none;width:38px;height:22px;border-radius:11px;background:#39414f;position:relative;transition:background .15s}
+.switch i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch[aria-checked=true] i{background:var(--green)}
+.switch[aria-checked=true] i::after{transform:translateX(16px)}
+.quiet{display:flex;gap:8px}.quiet button{flex:1;min-height:44px;text-align:center;color:var(--body);font-weight:600;font-size:14px}
+.more{font-size:14px;color:var(--mute);margin-top:auto}
+h2{font-size:14px;font-weight:700;color:var(--mute);margin-bottom:8px}
+@media (max-width:860px){
+  body{display:flex;flex-direction:column;height:auto;overflow:visible;background:var(--panel)}
+  aside{display:contents}
+  aside>*{margin:0 16px 18px}
+  aside>header{order:-1;margin:16px 16px 14px}
+  .stage{height:min(46dvh,420px);flex:none;position:sticky;top:0;z-index:1;background:var(--bg);border-block:1px solid var(--line);margin-bottom:16px}
+  .more{margin-bottom:calc(24px + env(safe-area-inset-bottom))}
+  h1{font-size:30px}.intro{margin-top:6px}
+  .says{left:10px;bottom:10px;max-width:calc(100% - 20px);font-size:14.5px;padding:9px 12px}
+  .key{left:12px;top:10px;font-size:12px;gap:2px 12px;max-width:calc(100% - 120px)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <canvas id="map" role="img" aria-label="Yard seen from above with the real truck, the position the filter believes and the GPS fixes. Tap to send the truck somewhere."></canvas>
+  <div class="key" aria-hidden="true"><span style="--c:#e8ecf3">real truck</span><span style="--c:var(--sky)">where it thinks it is</span><span style="--c:var(--amber)">wheels and gyro only</span></div>
+  <p class="says" id="says" role="status"></p>
+</main>
+<aside>
+  <header>
+    <h1>Fool the filter</h1>
+    <p class="intro">This truck works out where it is from its wheels, a gyro and GPS. All three are flawed. Make them worse, and see if it notices.</p>
+  </header>
+  <section class="reads" aria-label="Readings">
+    <div class="read"><div><b id="real" style="color:var(--sky)">0.00 m</b><span>off by, right now</span></div><div><b id="claim">0.00 m</b><span>off by, it expects</span></div></div>
+    <canvas id="chart" role="img" aria-label="The last 40 seconds: actual error against expected error"></canvas>
+  </section>
+  <section class="breaks"><h2>Break its sensors</h2>
+    <div class="group">
+      <button class="bad" id="gps" aria-pressed="false">Block GPS</button>
+      <button id="fake">Fake a GPS fix</button>
+      <button class="bad" id="slip" aria-pressed="false">Spin the wheels</button>
+      <button id="carry">Teleport the truck</button>
+    </div>
+  </section>
+  <section class="mind"><h2>Weaken its defences</h2>
+    <div class="group">
+      <button class="switch" id="gate" role="switch" aria-checked="true">Refuse implausible readings<i></i></button>
+      <button class="switch" id="learn" role="switch" aria-checked="true">Learn its own sensor errors<i></i></button>
+    </div>
+  </section>
+  <div class="quiet"><button id="pause">Pause</button><button id="fast" aria-pressed="false">Speed: 1×</button><button id="again">Start over</button></div>
+  <p class="more">Tap the yard to send the truck somewhere. The real filter runs here in your browser, seven states, 100 times a second. <a href="https://github.com/sharathsrini/Kalman-Filter-for-Sensor-Fusion">Learn how it works</a>, with a free course and the Python code.</p>
+</aside>
+<script type="module" src="app.js"></script>
+</body>
+</html>
