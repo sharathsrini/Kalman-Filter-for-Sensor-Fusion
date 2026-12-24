@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vehicle-fusion"
+version = "0.1.0"
+description = "Wheel odometry, IMU and GPS fusion for a ground vehicle, with checks that its confidence is justified"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Sharath Srinivasan" }]
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.7"]
+course = ["matplotlib>=3.7", "jupyterlab>=4", "nbclient>=0.8", "nbformat>=5.9", "ipykernel>=6"]
+dev = ["pytest>=7", "ruff>=0.5", "matplotlib>=3.7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["archive", "course"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
