@@ -1,0 +1,294 @@
+{
+ "grid": {
+  "4,1": {
+   "median": 4.751,
+   "p95": 17.763,
+   "max": 29.877,
+   "rms": 7.733,
+   "scaled": 89.766
+  },
+  "4,5": {
+   "median": 4.511,
+   "p95": 12.85,
+   "max": 19.92,
+   "rms": 6.391,
+   "scaled": 19.174
+  },
+  "4,10": {
+   "median": 4.313,
+   "p95": 11.25,
+   "max": 16.659,
+   "rms": 5.806,
+   "scaled": 10.446
+  },
+  "8,1": {
+   "median": 4.919,
+   "p95": 10.948,
+   "max": 20.513,
+   "rms": 6.457,
+   "scaled": 25.951
+  },
+  "8,5": {
+   "median": 4.534,
+   "p95": 10.097,
+   "max": 14.234,
+   "rms": 5.533,
+   "scaled": 6.287
+  },
+  "8,10": {
+   "median": 4.77,
+   "p95": 9.061,
+   "max": 11.803,
+   "rms": 5.224,
+   "scaled": 3.827
+  },
+  "15,1": {
+   "median": 4.443,
+   "p95": 10.269,
+   "max": 15.078,
+   "rms": 5.614,
+   "scaled": 7.789
+  },
+  "15,5": {
+   "median": 5.21,
+   "p95": 8.79,
+   "max": 10.505,
+   "rms": 5.464,
+   "scaled": 3.27
+  },
+  "15,10": {
+   "median": 5.394,
+   "p95": 8.958,
+   "max": 9.483,
+   "rms": 5.912,
+   "scaled": 2.954
+  },
+  "25,1": {
+   "median": 4.777,
+   "p95": 9.418,
+   "max": 11.818,
+   "rms": 5.29,
+   "scaled": 3.876
+  },
+  "25,5": {
+   "median": 5.858,
+   "p95": 9.762,
+   "max": 10.121,
+   "rms": 6.372,
+   "scaled": 2.989
+  },
+  "25,10": {
+   "median": 6.597,
+   "p95": 12.271,
+   "max": 13.061,
+   "rms": 7.456,
+   "scaled": 3.143
+  }
+ },
+ "chosen": [
+  8.0,
+  10.0
+ ],
+ "days": {
+  "2013-01-10": {
+   "minutes": 17,
+   "km": 1.1,
+   "sensors": {
+    "imu turn": -1.0,
+    "fibre turn": 1.0,
+    "wheels": 1.0,
+    "accelerometer": -0.75
+   },
+   "GPS alone": {
+    "median": 4.98,
+    "p95": 17.209,
+    "max": 28.557,
+    "rms": 7.65
+   },
+   "Wheels and gyro only": {
+    "median": 120.549,
+    "p95": 497.184,
+    "max": 624.792,
+    "rms": 214.181
+   },
+   "Fused, as shipped": {
+    "median": 18.928,
+    "p95": 1156.875,
+    "max": 2053.601,
+    "rms": 453.37,
+    "scaled": 7899.113
+   },
+   "Fused, new GPS settings only": {
+    "median": 8120.773,
+    "p95": 65492.387,
+    "max": 73156.148,
+    "rms": 26529.454,
+    "scaled": 3107.909
+   },
+   "Fused, and accelerometer ignored": {
+    "median": 4.77,
+    "p95": 9.061,
+    "max": 11.803,
+    "rms": 5.224,
+    "scaled": 3.827
+   },
+   "worst": {
+    "at": 832,
+    "error": 11.8,
+    "claimed": 8.6,
+    "since fix": 78.4,
+    "worst fix believed": 0.0
+   }
+  },
+  "2012-11-16": {
+   "minutes": 81,
+   "km": 4.9,
+   "sensors": {
+    "imu turn": -0.99,
+    "fibre turn": 0.99,
+    "wheels": 0.98,
+    "accelerometer": -0.69
+   },
+   "GPS alone": {
+    "median": 3.771,
+    "p95": 86.735,
+    "max": 1755.456,
+    "rms": 292.125
+   },
+   "Wheels and gyro only": {
+    "median": 441.229,
+    "p95": 681.714,
+    "max": 775.53,
+    "rms": 456.538
+   },
+   "Fused, as shipped": {
+    "median": 832.196,
+    "p95": 14393.293,
+    "max": 32296.31,
+    "rms": 6335.183,
+    "scaled": 18278.36
+   },
+   "Fused, new GPS settings only": {
+    "median": 39925.715,
+    "p95": 244322.959,
+    "max": 286198.38,
+    "rms": 111532.442,
+    "scaled": 6059.096
+   },
+   "Fused, and accelerometer ignored": {
+    "median": 3.332,
+    "p95": 37.313,
+    "max": 104.094,
+    "rms": 16.911,
+    "scaled": 10.724
+   },
+   "worst": {
+    "at": 3453,
+    "error": 104.1,
+    "claimed": 49.9,
+    "since fix": 160.4,
+    "worst fix believed": 0.0
+   }
+  },
+  "2012-02-04": {
+   "minutes": 78,
+   "km": 5.6,
+   "sensors": {
+    "imu turn": -1.0,
+    "fibre turn": 1.0,
+    "wheels": 1.0,
+    "accelerometer": -0.72
+   },
+   "GPS alone": {
+    "median": 6.135,
+    "p95": 104.755,
+    "max": 1473.466,
+    "rms": 64.378
+   },
+   "Wheels and gyro only": {
+    "median": 680.022,
+    "p95": 1152.085,
+    "max": 1333.389,
+    "rms": 714.873
+   },
+   "Fused, as shipped": {
+    "median": 26.625,
+    "p95": 5899.639,
+    "max": 21895.964,
+    "rms": 3083.523,
+    "scaled": 20081.163
+   },
+   "Fused, new GPS settings only": {
+    "median": 56576.313,
+    "p95": 299661.294,
+    "max": 317746.369,
+    "rms": 143211.445,
+    "scaled": 2783.108
+   },
+   "Fused, and accelerometer ignored": {
+    "median": 5.614,
+    "p95": 18.54,
+    "max": 54.686,
+    "rms": 10.038,
+    "scaled": 9.85
+   },
+   "worst": {
+    "at": 1361,
+    "error": 54.7,
+    "claimed": 11.8,
+    "since fix": 10.2,
+    "worst fix believed": 53.7
+   }
+  },
+  "2012-01-08": {
+   "minutes": 93,
+   "km": 6.5,
+   "sensors": {
+    "imu turn": -1.0,
+    "fibre turn": 1.0,
+    "wheels": 1.0,
+    "accelerometer": -0.73
+   },
+   "GPS alone": {
+    "median": 4.52,
+    "p95": 43.039,
+    "max": 154.887,
+    "rms": 19.881
+   },
+   "Wheels and gyro only": {
+    "median": 257.192,
+    "p95": 752.404,
+    "max": 966.491,
+    "rms": 377.859
+   },
+   "Fused, as shipped": {
+    "median": 20.196,
+    "p95": 2830.934,
+    "max": 6985.721,
+    "rms": 1141.889,
+    "scaled": 17938.897
+   },
+   "Fused, new GPS settings only": {
+    "median": 10336.262,
+    "p95": 92012.864,
+    "max": 229104.665,
+    "rms": 55500.778,
+    "scaled": 1541.283
+   },
+   "Fused, and accelerometer ignored": {
+    "median": 3.834,
+    "p95": 13.04,
+    "max": 30.285,
+    "rms": 6.096,
+    "scaled": 5.292
+   },
+   "worst": {
+    "at": 3160,
+    "error": 30.3,
+    "claimed": 9.9,
+    "since fix": 10.0,
+    "worst fix believed": 33.4
+   }
+  }
+ }
+}
