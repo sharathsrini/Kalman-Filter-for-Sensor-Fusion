@@ -11,7 +11,7 @@
 Where is the vehicle, and **how sure are we**? This repo fuses wheel odometry, an IMU and GPS into one answer to both questions. There are three ways in:
 
 - **[Play](https://sharathsrini.github.io/fusion/).** Block GPS, fake a fix, spin the wheels or teleport the truck, and watch the filter cope. Then switch its defences off.
-- **[Learn](#the-course).** Eight short notebooks start with two people measuring the same gap and end with a filter that survives GPS blackouts, false fixes and slipping wheels. Every claim is tested by an experiment you can change, and the exercises come with answers.
+- **[Learn](#the-course).** Nine short notebooks start with two people measuring the same gap, build a filter that survives GPS blackouts, false fixes and slipping wheels, and end on a real robot, where it first fails. Every claim is tested by an experiment you can change, and the exercises come with answers.
 - **[Build](#the-package).** `vehicle_fusion` is a small Python package that needs only numpy and scipy and is tested on every push.
 
 <img src="docs/figures/yard_drive.png" width="100%" alt="Left: true path, GPS fixes, dead reckoning drifting away and the fused path on top of the truth. Right: actual position error staying close to the error the filter expects, growing during a 25 second GPS outage">
@@ -22,7 +22,43 @@ Where is the vehicle, and **how sure are we**? This repo fuses wheel odometry, a
 | Fused, but believing every reading | 0.66 m |
 | **Fused** | **0.27 m** |
 
-Everything runs on simulated data. No recorded or customer data is used anywhere.
+Those drives are simulated. No customer data is used anywhere. On a real robot it went differently:
+
+## On a real robot
+
+<img src="docs/figures/nclt.png" width="100%" alt="Left: the robot's true path across a campus, scattered GPS fixes and the fused path. Right: the actual position error over 80 minutes, mostly within what the filter expects, with one large spike during a GPS gap">
+
+The University of Michigan drove a Segway robot around its campus for 15 months and published everything, with precise ground truth: the [NCLT dataset](http://robots.engin.umich.edu/nclt/). [`examples/nclt.py`](examples/nclt.py) downloads four recordings and runs this filter on them. Every number below comes from that script. [Chapter 9](course/09_a_real_robot.ipynb) works through it.
+
+<!-- nclt:begin -->
+Position error in metres: **typical / 95% of the time below / worst**.
+
+| | 2013-01-10 (tuned on this)<br>1.1 km, 17 min | 2012-11-16<br>4.9 km, 81 min | 2012-02-04<br>5.6 km, 78 min | 2012-01-08<br>6.5 km, 93 min |
+|---|--:|--:|--:|--:|
+| GPS alone | 5.0 / 17 / 29 | 3.8 / 87 / 1,755 | 6.1 / 105 / 1,473 | 4.5 / 43 / 155 |
+| Wheels and gyro only | 120.5 / 497 / 625 | 441.2 / 682 / 776 | 680.0 / 1,152 / 1,333 | 257.2 / 752 / 966 |
+| Fused, as shipped | 18.9 / 1,157 / 2,054 | 832.2 / 14,393 / 32,296 | 26.6 / 5,900 / 21,896 | 20.2 / 2,831 / 6,986 |
+| Fused, new GPS settings only | 8120.8 / 65,492 / 73,156 | 39925.7 / 244,323 / 286,198 | 56576.3 / 299,661 / 317,746 | 10336.3 / 92,013 / 229,105 |
+| Fused, and accelerometer ignored | 4.8 / 9 / 12 | 3.3 / 37 / 104 | 5.6 / 19 / 55 | 3.8 / 13 / 30 |
+| *Scaled error of that last filter. 3 is honest, more is overconfident* | 3.8 | 10.7 | 9.8 | 5.3 |
+
+The settings were chosen on the first recording only: believe one fix every 10 s, and take GPS to be good to 8 m. The rule never sees the other three. (I did: before I wrote the rule, I had run one other setting on them, a fix every 5 s good to 15 m.)
+
+**As shipped, it fails.** The filter lets the accelerometer drive its speed. This robot balances on two wheels. To speed up it leans forward, and gravity then outweighs the push. Compared with the true acceleration, the reading runs the other way (correlation -0.75 to -0.69). No simulated yard warned me about that. Better GPS settings alone do not repair it.
+
+**Then GPS.** Fixes come five times a second, and each repeats the error of the one before. The filter took them for independent opinions and became far too sure. Listening less often helps, and is not enough: the scaled error should be 3, and on the three recordings it was not tuned on it is 5.3 to 10.7.
+
+**Where it still breaks:**
+
+| Recording | Largest error | It expected | Last fix it used | Worst fix it believed in the 30 s before |
+|---|--:|--:|--:|--:|
+| 2013-01-10 | 12 m | 9 m | 78 s ago | 0 m off |
+| 2012-11-16 | 104 m | 50 m | 160 s ago | 0 m off |
+| 2012-02-04 | 55 m | 12 m | 10 s ago | 54 m off |
+| 2012-01-08 | 30 m | 10 m | 10 s ago | 33 m off |
+
+There are two causes. In the long gaps, wheels and gyro carry the position alone and drift. And after a gap the doubt is large, so a GPS fix that is wrong by a building's width passes the check and pulls the filter along. Both leave it more certain than it should be.
+<!-- nclt:end -->
 
 ## The course
 
@@ -36,6 +72,7 @@ Everything runs on simulated data. No recorded or customer data is used anywhere
 | 6 | [Bad days](course/06_bad_days.ipynb) | What if GPS disappears, or lies? What if the filter is the one that is wrong? | [Colab](https://colab.research.google.com/github/sharathsrini/Kalman-Filter-for-Sensor-Fusion/blob/master/course/06_bad_days.ipynb) |
 | 7 | [Is it honest?](course/07_is_it_honest.ipynb) | Is the confidence justified, and can you tell without knowing the truth? | [Colab](https://colab.research.google.com/github/sharathsrini/Kalman-Filter-for-Sensor-Fusion/blob/master/course/07_is_it_honest.ipynb) |
 | 8 | [Where it breaks](course/08_where_it_breaks.ipynb) | Late readings, a bad start, errors with a memory | [Colab](https://colab.research.google.com/github/sharathsrini/Kalman-Filter-for-Sensor-Fusion/blob/master/course/08_where_it_breaks.ipynb) |
+| 9 | [A real robot](course/09_a_real_robot.ipynb) | What does a real robot do that no simulation told you? | [Colab](https://colab.research.google.com/github/sharathsrini/Kalman-Filter-for-Sensor-Fusion/blob/master/course/09_a_real_robot.ipynb) |
 
 You need basic Python and to have seen a matrix before. The maths is introduced when a problem asks for it, and collected in [docs/derivation.md](docs/derivation.md). The Colab links need only a browser. To work on your own machine:
 
@@ -93,7 +130,7 @@ A small error is not enough. A filter that claims 1 cm while it is 10 cm off is 
 - Every hand-derived slope is compared with brute-force nudging.
 - Over 25 drives with a GPS blackout, the error is as large as the filter says it is, and a badly tuned filter is caught by the same check.
 - The filter gets the same answer when the true path is deleted, so it cannot be peeking.
-- All eight chapters run from top to bottom.
+- Chapters 1 to 8 run from top to bottom on every change. Chapter 9 needs a 40 MB download, so its test runs only where the recording is present.
 - The browser version is the same filter in JavaScript, and a test holds it to the Python one.
 
 **Limits.** This is for learning and prototyping, not for a safety function. It is planar, assumes no side slip and expects readings to arrive on time. [Chapter 8](course/08_where_it_breaks.ipynb) shows what happens when they do not.
